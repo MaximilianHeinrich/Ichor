@@ -5,6 +5,8 @@ pub enum Color {
 }
 
 impl Color {
+    pub const ALL: [Self; 2] = [Self::White, Self::Black];
+
     pub const fn opposite(self) -> Self {
         match self {
             Self::White => Self::Black,
@@ -29,7 +31,7 @@ mod tests {
 
     #[test]
     fn opposite_twice_returns_original_color() {
-        for color in [Color::White, Color::Black] {
+        for color in Color::ALL {
             assert_eq!(color.opposite().opposite(), color);
         }
     }
